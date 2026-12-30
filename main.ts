@@ -1,12 +1,12 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const [name] = readdirSync('/input');
-const buf = readFileSync(`/input/${name}`);
+const data = readFileSync(`/input/${name}`);
 
-for (let i = 0; i < buf.length; i++) {
-  const b = buf[i];
-  if ((b > 64 && b < 91) || (b > 96 && b < 123)) buf[i] = b ^ 32;
+for (let i = 0; i < data.length; i++) {
+  const byte = data[i];
+  if (byte > 64 && byte < 91 || byte > 96 && byte < 123) data[i] = byte ^ 32;
 }
 
-mkdirSync('/output', { recursive: true });
-writeFileSync(`/output/${name.slice(0, -3)}.out`, buf);
+writeFileSync(`/output/${name.slice(0, -3)}.out`, data);
+
